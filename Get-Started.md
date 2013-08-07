@@ -1,12 +1,12 @@
 # About this guide
-This guide combines an overview of Billy with a quick tutorial that helps you to get started with it. This guide will focus on the billy-platypus, the Portuguese implementation for Billy.
+This guide combines an overview of Billy with a quick tutorial that helps you to get started with it. This guide will focus on the billy-platypus, the Portuguese implementation of Billy.
 
 # Overview
 Billy is a billing library for applications providing them with ability to create, manage, store and export billing related artifacts such as invoices and credit notes. It supports the creation and exportation of the persisted information in PDF and SAF-T formats.
 
-Billy was built to be easily extended in order to support additional taxing systems for different countries. Billy's core module was developed in regard to the OECD's SAF-T schema, providing a standard point for other possible implementations for other countries' legislations.
+Billy was built to be easily extended in order to support additional taxing systems for different countries. Billy's core module was developed in regard to the OECD's SAF-T schema, providing a standard point from which other countries can extend to support their legislation.
 
-The goal is for all modules such as the billy-core or billy-platypus module to be compliant with the existing regulations for its region. However, we do not in any way intend to provide a certified library for each country, this is should be the responsibility of applications that will use billy.
+The goal is for all modules to be compliant with the existing regulations. However, we do not in any way intend to provide a certified library, it should be the responsibility of applications that use billy to seek certification.
 
 # Get Billy
 You can obtain billy by downloading the latest [release](https://github.com/premium-minds/billy/releases) or by cloning the latest sources from [GitHub](https://github.com/premium-minds/Billy)
