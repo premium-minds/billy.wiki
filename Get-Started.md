@@ -1,5 +1,5 @@
 # About this guide
-This guide combines an overview of Billy with a quick tutorial that helps you to get started with it.
+This guide combines an overview of Billy with a quick tutorial that helps you to get started with it. This guide will focus on the billy-platypus, the Portuguese implementation for Billy.
 
 # Overview
 Billy is a billing library for applications providing them with ability to create, manage, store and export billing related artifacts such as invoices and credit notes. It supports the creation and exportation of the persisted information in PDF and SAF-T formats.
@@ -12,7 +12,7 @@ The goal is for all modules such as the billy-core or billy-platypus module to b
 You can obtain billy by downloading the latest [release](https://github.com/premium-minds/billy/releases) or by cloning the latest sources from [GitHub](https://github.com/premium-minds/Billy)
 
 ## Maven projects
-Add the following maven dependency to your project:
+Add the following maven dependency to your project `pom.xml`:
 
     <dependency>
        <groupId>com.premiumminds</groupId>
@@ -23,12 +23,13 @@ Add the following maven dependency to your project:
 Check out [sonatype repository](https://oss.sonatype.org/index.html#nexus-search;quick~billy) for latest releases.
 
 # Get Started
+Billy uses the [Java Persistency API](http://docs.oracle.com/javaee/6/tutorial/doc/bnbpz.html) and [Hibernate](http://www.hibernate.org/docs) to persist all of the billing information in a database.
 
-
-# Basic Operations
-Get a new instance of Billy.
+## Initiating billy
+First you'll need to set up the database connection for billy.
 
   BillyPortugal billyPortugal = new BillyPortugal();
+
 
 ## Builders
 
