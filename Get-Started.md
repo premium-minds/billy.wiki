@@ -31,7 +31,10 @@ First you'll need to set up the database properties for billy. ** UPDATE THIS **
     BillyPortugal billyPortugal = new BillyPortugal();
 
 ## Builders
-To create a new entity in Billy you'll have to use the appropriate builders.`Builders` provides you with all the necessary methods to create new builders.
+To create a new entity in Billy you'll have to an appropriate builder for the entity you wish to create.`Builders` provides you with all the necessary methods to create new builders.
+
+### Building Simple Entites
+Example of how to build a simple address entity:
 
     Builders builders = billyPortugal.builders();
 
