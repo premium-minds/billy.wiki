@@ -51,11 +51,12 @@ addressBuilder.setBuilding("Example Building")
               .setStreetName("Example Street")
               .setRegion("Lisbon");
 ```
-To build the new entity:
+B
+uild the new entity:
 ```java
 PTAddress address = addressBuilder.build();
 ```
-### Building complex types
+### Building complex entities
 
 Complex entities need builders from other entities, such as a Business entity, where its builder needs a builder for addresses.
 
