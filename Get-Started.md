@@ -14,12 +14,13 @@ You can obtain billy by downloading the latest [release](https://github.com/prem
 ## Maven projects
 Add the following maven dependency to your project `pom.xml`:
 
-    <dependency>
-       <groupId>com.premiumminds</groupId>
-       <artifactId>billy-platypus</artifactId>
-       <version>0.0.1-SNAPSHOT</version>
-    </dependency>
-
+```xml
+<dependency>
+   <groupId>com.premiumminds</groupId>
+   <artifactId>billy-platypus</artifactId>
+   <version>0.0.1-SNAPSHOT</version>
+</dependency>
+```
 Check out [sonatype repository](https://oss.sonatype.org/index.html#nexus-search;quick~billy) for latest releases.
 
 # Get Started
@@ -27,10 +28,10 @@ Billy uses the [Java Persistency API](http://docs.oracle.com/javaee/6/tutorial/d
 
 ## Initiating billy
 Start by creating a new instance of Billy:
-
-    BillyPortugal billyPortugal = new BillyPortugal();
-
-This provides you with all required mecanisms to easily mange your billing needs.
+```java
+BillyPortugal billyPortugal = new BillyPortugal();
+```
+This provides all the required mechanisms to easily mange your billing needs.
 
 ## Builders
 In order to create a new entity in Billy you'll have to obtain an appropriate builder for the entity you wish to create.
@@ -38,21 +39,42 @@ In order to create a new entity in Billy you'll have to obtain an appropriate bu
 ### Building Simple Entites
 Example of how to build a simple address entity:
 
-    Builders builders = billyPortugal.builders();
-
-    PTAddress.Builder addressBuilder = builders.createAddressBuilder();
-    addressBuilder.setBuilding(building)
-                  .setCity(city)
-                  .setNumber(number)
-                  .setISOCountry(countryISO)
-                  .setDetails(details)
-                  .setPostalCode(postalCode)
-                  .setStreetName(street)
-                  .setRegion(region);
-
+```java
+Builders builders = billyPortugal.builders();
+PTAddress.Builder addressBuilder = builders.createAddressBuilder();
+addressBuilder.setBuilding("Example Building")
+              .setCity("Lisbon")
+              .setNumber("1")
+              .setISOCountry("PT")
+              .setDetails("A big building")
+              .setPostalCode("1000-100")
+              .setStreetName("Example Street")
+              .setRegion("Lisbon");
+```
 To build the new entity:
+```java
+PTAddress address = addressBuilder.build();
+```
+## Building more complex types
 
-     PTAddress address = addressBuilder.build();
+Complex entities need builders from other entities, such as a Business entity, where its builder needs a builder for addresses.
+
+```java
+PTAddress.Builder addressBuilder = builders.createAddressBuilder();
+addressBuilder.setBuilding("Example Building")
+                  // aditional sets...
+              .setRegion("Lisbon");
+
+PTBusiness.Builder businessBuilder = builders.configuration().createBusinessBuilder();
+businessBuilder.setAddress(addressBuilder)
+                  // aditional sets...
+               .setName("My Business");
+```
+After defining the business parameters you can construct the new entity by:
+```java
+PTBusiness business = businessBuilder.build();
+```
+This will create the new entity and will call `build()` for each builder passed as argument, in this case it will build passed `addressBuilder`.
 
 ## Services
 
