@@ -26,13 +26,28 @@ Check out [sonatype repository](https://oss.sonatype.org/index.html#nexus-search
 Billy uses the [Java Persistency API](http://docs.oracle.com/javaee/6/tutorial/doc/bnbpz.html) and [Hibernate](http://www.hibernate.org/docs) to persist all of the billing information in a database.
 
 ## Initiating billy
-First you'll need to set up the database connection for billy.
+First you'll need to set up the database properties for billy. ** UPDATE THIS **
 
-  BillyPortugal billyPortugal = new BillyPortugal();
-
+    BillyPortugal billyPortugal = new BillyPortugal();
 
 ## Builders
+To create a new entity in Billy you'll have to use the appropriate builders.`Builders` provides you with all the necessary methods to create new builders.
 
+    Builders builders = billyPortugal.builders();
+
+    PTAddress.Builder addressBuilder = builders.createAddressBuilder();
+    addressBuilder.setBuilding(building)
+                  .setCity(city)
+                  .setNumber(number)
+                  .setISOCountry(countryISO)
+                  .setDetails(details)
+                  .setPostalCode(postalCode)
+                  .setStreetName(street)
+                  .setRegion(region);
+
+To build the new entity:
+
+     PTAddress address = addressBuilder.build();
 
 ## Services
 
