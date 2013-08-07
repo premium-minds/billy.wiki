@@ -51,13 +51,25 @@ addressBuilder.setBuilding("Example Building")
               .setStreetName("Example Street")
               .setRegion("Lisbon");
 ```
-B
-uild the new entity:
+Build the new entity:
 ```java
 PTAddress address = addressBuilder.build();
 ```
 ### Building complex entities
 
+#### Building with persisted entities
+Some entities are built given an UID(Universal identifier) of an entity, which implies that entity was previously persisted. Example of this is an invoice:
+
+```java
+PTInvoice.Builder invoiceBuilder = builders.invoices().createInvoiceBuilder();
+invoiceBuilder.setBusinessUID( businessUID )
+                 // additional sets..
+              .setSettlementDate( new Date() );
+
+```
+`businessUID` should be the UID of the previously persisted invoice. ** ADD LINK TO SECTION **
+
+#### Building with builders
 Complex entities need builders from other entities, such as a Business entity, where its builder needs a builder for addresses.
 
 ```java
@@ -75,8 +87,9 @@ After defining the business parameters you can construct the new entity by:
 ```java
 PTBusiness business = businessBuilder.build();
 ```
-This will create the new entity and will call `build()` for each builder passed as argument, in this case it will build passed `addressBuilder`.
+This will create the new entity and will call `build()` for each builder passed as argument, in this case it will build `addressBuilder` and `businessBuilder`.
 
+## Persist an entity
 ## Services
 
 ## Emission Service
