@@ -55,7 +55,7 @@ To build the new entity:
 ```java
 PTAddress address = addressBuilder.build();
 ```
-## Building more complex types
+### Building complex types
 
 Complex entities need builders from other entities, such as a Business entity, where its builder needs a builder for addresses.
 
