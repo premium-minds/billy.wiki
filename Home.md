@@ -18,7 +18,7 @@ Add the following maven dependency to your project `pom.xml`:
    <version>0.0.1-SNAPSHOT</version>
 </dependency>
 ```
-Check out [sonatype repository](https://oss.sonatype.org/index.html#nexus-search;quick~billy) for latest releases.
+Check out [sonatype repository](https://oss.sonatype.org/index.html#nexus-search;quick~billy) for latest snapshots and releases.
 
 ***
 
