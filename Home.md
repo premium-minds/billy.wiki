@@ -14,7 +14,7 @@ Add the following maven dependency to your project `pom.xml`:
 ```xml
 <dependency>
    <groupId>com.premiumminds</groupId>
-   <artifactId>billy-platypus</artifactId>
+   <artifactId>billy-portugal</artifactId>
    <version>0.0.1-SNAPSHOT</version>
 </dependency>
 ```
@@ -23,7 +23,7 @@ Check out [sonatype repository](https://oss.sonatype.org/index.html#nexus-search
 ***
 
 # Get Started Guide
-This guide combines an overview of Billy with a quick tutorial that helps you to get started with it. This guide will focus on the billy-platypus module, the Portuguese implementation of Billy.
+This guide combines an overview of Billy with a quick tutorial that helps you to get started with it. This guide will focus on the billy-portugal module, the Portuguese implementation of Billy.
 
 ## Requirements
 
@@ -44,10 +44,10 @@ From here you can access:
 
 1. Builders
 2. Services
-3. Predefined taxes and contexts for the module(in this case billy-platypus).
+3. Predefined taxes and contexts for the module(in this case billy-portugal).
 
 ### Bootstrap Billy
-Bootstrap incorporates entities that are essential for any application using one of billy's modules, for instance, the billy-platypus bootstrap provides you with all the contexts and taxes required for Portuguese legislation, providing an easy and quick start for new applications using billy.
+Bootstrap incorporates entities that are essential for any application using one of billy's modules, for instance, the billy-portugal bootstrap provides you with all the contexts and taxes required for Portuguese legislation, providing an easy and quick start for new applications using billy.
 
 To bootstrap your application:
 
