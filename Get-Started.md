@@ -34,13 +34,17 @@ BillyPortugal billyPortugal = new BillyPortugal();
 This provides all the required mechanisms to easily mange your billing needs.
 
 ## Builders
-In order to create a new entity in Billy you'll have to obtain an appropriate builder for the entity you wish to create.
- 
-### Building Simple Entites
-Example of how to build a simple address entity:
+In order to create a new entity in Billy you'll have to obtain an appropriate builder for the entity you wish to create. 
 
+The `Builders` class provides you with all the required builders for each entity. You can obtain them following way:
 ```java
 Builders builders = billyPortugal.builders();
+```
+ 
+### Building Simple Entites
+Example of how to build a simple `address`:
+
+```java
 PTAddress.Builder addressBuilder = builders.createAddressBuilder();
 addressBuilder.setBuilding("Example Building")
               .setCity("Lisbon")
@@ -56,7 +60,7 @@ Build the new entity:
 PTAddress address = addressBuilder.build();
 ```
 ### Building entities with a persisted entity
-In some cases the entity needed for the builder has to all ready be persisted. For example, the invoice builder receives the universal id(`UID`) for a `business`. 
+In some cases the entity needed for the builder has to all ready be persisted. For example, the invoice builder receives the `UID` for a `business`. 
 
 ```java
 PTInvoice.Builder invoiceBuilder = builders.invoices().createInvoiceBuilder();
@@ -68,7 +72,7 @@ invoiceBuilder.setBusinessUID( businessUID )
 `businessUID` should be the `UID` of the previously persisted business entity.
 
 ### Building entities with builders
-Some entities receive other entity's builders. Example of this is a Business entity which needs a builder to define its address.
+Builders may receive other entities' builders. An example is the `business` entity which needs a builder to define its `address`.
 
 ```java
 PTAddress.Builder addressBuilder = builders.createAddressBuilder();
@@ -81,11 +85,11 @@ businessBuilder.setAddress(addressBuilder)
                   // aditional sets...
                .setName("My Business");
 ```
-After defining the business parameters you can create the new entity by:
+You can now create the new entity:
 ```java
 PTBusiness business = businessBuilder.build();
 ```
-This will create all required entities need for the `business`, in this case it will first build the `address` using the `addressBuilder` and then create the `business` entity
+This will create all required entities need for the `business`, in this case it will first build the `address` using the `addressBuilder` and then create the new `business` entity.
 
 ## Persist an entity
 ## Services
