@@ -33,6 +33,13 @@ BillyPortugal billyPortugal = new BillyPortugal();
 ```
 This provides all the required mechanisms to easily mange your billing needs.
 
+### Bootstrap Billy
+Bootstrap incorporates entities that are essential for any application using one of billy's modules, for instance, the billy-platypus bootstrap provides you with all the contexts and taxes required for Portuguese legislation, providing an easy and quick start for new applications using billy.
+
+To bootstrap your application:
+
+** ADD HERE **
+
 ## Builders
 In order to create a new entity in Billy you'll have to obtain an appropriate builder for the entity you wish to create. 
 
