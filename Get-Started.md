@@ -24,6 +24,8 @@ Add the following maven dependency to your project `pom.xml`:
 Check out [sonatype repository](https://oss.sonatype.org/index.html#nexus-search;quick~billy) for latest releases.
 
 # Get Started
+
+## Configuring billy's database
 Billy uses the [Java Persistency API](http://docs.oracle.com/javaee/6/tutorial/doc/bnbpz.html) and [Hibernate](http://www.hibernate.org/docs) to persist all of the billing information in a database.
 
 ## Initiating billy
