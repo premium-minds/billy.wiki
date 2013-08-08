@@ -55,10 +55,8 @@ Build the new entity:
 ```java
 PTAddress address = addressBuilder.build();
 ```
-### Building complex entities
-
-#### Building with persisted entities
-Some entities are built given an UID(Universal identifier) of an entity, which implies that entity was previously persisted. Example of this is an invoice:
+### Building entities with a persisted entity
+In some cases the entity needed for the builder has to all ready be persisted. For example, the invoice builder receives the universal id(`UID`) for a `business`. 
 
 ```java
 PTInvoice.Builder invoiceBuilder = builders.invoices().createInvoiceBuilder();
@@ -67,10 +65,10 @@ invoiceBuilder.setBusinessUID( businessUID )
               .setSettlementDate( new Date() );
 
 ```
-`businessUID` should be the UID of the previously persisted invoice. ** ADD LINK TO SECTION **
+`businessUID` should be the `UID` of the previously persisted business entity.
 
-#### Building with builders
-Complex entities need builders from other entities, such as a Business entity, where its builder needs a builder for addresses.
+### Building entities with builders
+Some entities receive other entity's builders. Example of this is a Business entity which needs a builder to define its address.
 
 ```java
 PTAddress.Builder addressBuilder = builders.createAddressBuilder();
@@ -83,11 +81,11 @@ businessBuilder.setAddress(addressBuilder)
                   // aditional sets...
                .setName("My Business");
 ```
-After defining the business parameters you can construct the new entity by:
+After defining the business parameters you can create the new entity by:
 ```java
 PTBusiness business = businessBuilder.build();
 ```
-This will create the new entity and will call `build()` for each builder passed as argument, in this case it will build `addressBuilder` and `businessBuilder`.
+This will create all required entities need for the `business`, in this case it will first build the `address` using the `addressBuilder` and then create the `business` entity
 
 ## Persist an entity
 ## Services
