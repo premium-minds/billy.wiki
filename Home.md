@@ -1,1 +1,108 @@
-Welcome to the billy wiki!
+Billy is a billing library for applications providing them with ability to create, manage, store and export billing related artifacts such as invoices and credit notes. It supports the creation and exportation of the persisted information in PDF and SAF-T formats.
+
+Billy was built to be easily extended in order to support additional taxing systems for different countries. Billy's core module was developed in regard to the OECD's SAF-T schema, providing a standard point from which other countries can extend to support their legislation.
+
+The goal is for all modules to be compliant with the existing regulations. However, we do not in any way intend to provide a certified library, it should be the responsibility of applications that use billy to seek certification.
+
+# Get Billy
+You can obtain billy by downloading the latest [release](https://github.com/premium-minds/billy/releases) or by cloning the latest sources from [GitHub](https://github.com/premium-minds/Billy)
+
+## Maven projects
+Add the following maven dependency to your project `pom.xml`:
+
+```xml
+<dependency>
+   <groupId>com.premiumminds</groupId>
+   <artifactId>billy-platypus</artifactId>
+   <version>0.0.1-SNAPSHOT</version>
+</dependency>
+```
+Check out [sonatype repository](https://oss.sonatype.org/index.html#nexus-search;quick~billy) for latest releases.
+
+# Get Started
+This guide combines an overview of Billy with a quick tutorial that helps you to get started with it. This guide will focus on the billy-platypus, the Portuguese implementation of Billy.
+
+## Configuring billy's database
+Billy uses the [Java Persistency API](http://docs.oracle.com/javaee/6/tutorial/doc/bnbpz.html) and [Hibernate](http://www.hibernate.org/docs) to persist all of the billing information in a database.
+
+## Initiating billy
+Start by creating a new instance of Billy:
+```java
+BillyPortugal billyPortugal = new BillyPortugal();
+```
+This provides all the required mechanisms to easily mange your billing needs.
+
+### Bootstrap Billy
+Bootstrap incorporates entities that are essential for any application using one of billy's modules, for instance, the billy-platypus bootstrap provides you with all the contexts and taxes required for Portuguese legislation, providing an easy and quick start for new applications using billy.
+
+To bootstrap your application:
+
+** ADD HERE **
+
+## Builders
+In order to create a new entity in Billy you'll have to obtain an appropriate builder for the entity you wish to create. 
+
+The `Builders` class provides you with all the required builders for each entity. You can obtain them following way:
+```java
+Builders builders = billyPortugal.builders();
+```
+ 
+### Building Simple Entites
+Example of how to build a simple `address`:
+
+```java
+PTAddress.Builder addressBuilder = builders.createAddressBuilder();
+addressBuilder.setBuilding("Example Building")
+              .setCity("Lisbon")
+              .setNumber("1")
+              .setISOCountry("PT")
+              .setDetails("A big building")
+              .setPostalCode("1000-100")
+              .setStreetName("Example Street")
+              .setRegion("Lisbon");
+```
+Build the new entity:
+```java
+PTAddress address = addressBuilder.build();
+```
+### Building entities with a persisted entity
+In some cases the entity needed for the builder has to all ready be persisted. For example, the invoice builder receives the `UID` for a `business`. 
+
+```java
+PTInvoice.Builder invoiceBuilder = builders.invoices().createInvoiceBuilder();
+invoiceBuilder.setBusinessUID( businessUID )
+                 // additional sets..
+              .setSettlementDate( new Date() );
+
+```
+`businessUID` should be the `UID` of the previously persisted business entity.
+
+### Building entities with builders
+Builders may receive other entities' builders. An example is the `business` entity which needs a builder to define its `address`.
+
+```java
+PTAddress.Builder addressBuilder = builders.createAddressBuilder();
+addressBuilder.setBuilding("Example Building")
+                  // aditional sets...
+              .setRegion("Lisbon");
+
+PTBusiness.Builder businessBuilder = builders.configuration().createBusinessBuilder();
+businessBuilder.setAddress(addressBuilder)
+                  // aditional sets...
+               .setName("My Business");
+```
+You can now create the new entity:
+```java
+PTBusiness business = businessBuilder.build();
+```
+This will create all required entities need for the `business`, in this case it will first build the `address` using the `addressBuilder` and then create the new `business` entity.
+
+## Persist an entity
+## Services
+
+## Emission Service
+### Invoice
+### Simple Invoice
+## Export service
+### SAF-T
+### PDF
