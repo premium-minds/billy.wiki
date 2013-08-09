@@ -149,7 +149,7 @@ invoiceParameters.setSeries("New Series");
 ```
 
 #### Issuing the document
-
+After defining the all the parameters you simple issue the document:
 ```java
 portugalServices.issueDocument(invoiceBuilder, ivoiceParameters);
 ```
