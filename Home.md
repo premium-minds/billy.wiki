@@ -84,9 +84,9 @@ In some cases the entity needed for the builder has to all ready be persisted. F
 
 ```java
 PTInvoice.Builder invoiceBuilder = builders.invoices().createInvoiceBuilder();
-invoiceBuilder.setBusinessUID( businessUID )
+invoiceBuilder.setBusinessUID(businessUID)
                  // additional sets..
-              .setSettlementDate( new Date() );
+              .setSettlementDate(new Date());
 
 ```
 `businessUID` should be the `UID` of the previously persisted business entity.
@@ -111,10 +111,26 @@ PTBusiness business = businessBuilder.build();
 ```
 This will create all required entities need for the `business`, in this case it will first build the `address` using the `addressBuilder` and then create the new `business` entity.
 
-## Persist an entity
 ## Services
+`BillyPortugal` provides you with the needed services for you application.
 
-## Emission Service
+```java
+Services portugalServices = billyPortugal.services();
+```
+
+###  Persistence 
+You''ll probably need to persist an entity. You can easily get all the CRUD operations available for each entity through `Persistence` class. 
+
+```java
+Persistence persistence = portugalServices.persistence();
+```
+
+Save a new `business` in the database. This will build the entity then persisit it.
+```java
+persistence.business().create(businessBuilder);
+```
+
+### Issuing Service
 ### Invoice
 ### Simple Invoice
 ## Export service
