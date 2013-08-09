@@ -133,15 +133,24 @@ persistence.business().create(businessBuilder);
 ### Issuing Service
 To issue a new invoice you'll need its `builder` as well as all issuing parameters.
 
+#### Invoice parameters
+This encapsulates the needed parameters to issue your invoice, such as PrivateKey, PublicKey, Series, etc.
+
 ```java
 PTIssuingParams invoiceParameters = PTIssuingParamsImpl();
-
+```
+To set the PrivateKey and PublicKey you can use the provided `KeyGenerator` to generate your keys.
+```java
 KeyGenerator gen = new KeyGenerator("private/key/dir/pkey.pem");
 
 invoiceParameters.setPrivateKey(gen.getPrivateKey());
 invoiceParameters.setPublicKey(gen.getPublicKey());
 invoiceParameters.setSeries("New Series");
+```
 
+#### Issuing the document
+
+```java
 portugalServices.issueDocument(invoiceBuilder, ivoiceParameters);
 ```
 ## Export service
