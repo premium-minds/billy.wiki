@@ -131,8 +131,19 @@ persistence.business().create(businessBuilder);
 ```
 
 ### Issuing Service
-### Invoice
-### Simple Invoice
+To issue a new invoice you'll need its `builder` as well as all issuing parameters.
+
+```java
+PTIssuingParams invoiceParameters = PTIssuingParamsImpl();
+
+KeyGenerator gen = new KeyGenerator("private/key/dir/pkey.pem");
+
+invoiceParameters.setPrivateKey(gen.getPrivateKey());
+invoiceParameters.setPublicKey(gen.getPublicKey());
+invoiceParameters.setSeries("New Series");
+
+portugalServices.issueDocument(invoiceBuilder, ivoiceParameters);
+```
 ## Export service
 ### SAF-T
 ### PDF
