@@ -1,12 +1,12 @@
-Billy is a billing library for applications providing them with ability to create, manage,  and store billing artifacts such as invoices and credit notes. It also supports the export of the persisted the persisted data in PDF and SAF-T formats.
+Billy is a billing library for applications providing them with ability to create, manage,  and store billing artifacts such as invoices and credit notes. It also supports the export of the persisted data in PDF and SAF-T formats.
 
-Billy was built to be easily extended in order to support additional taxing systems for different countries. 
-Billy's core module was based on the OECD's SAF-T schema, providing a standard module from which one can extend and further develop to support new modules for different countries.
+Billy was built to be easily extended to support additional taxing systems for different countries. 
+Billy's core module was based on the OECD's SAF-T schema, providing a standard module from which one can extend and further develop to support new modules for different legislation.
 
-The objective is for all modules to be compliant with the existing regulations for their country. However, we do not in any way intend to provide a certified library, it should be the responsibility of applications that use billy to seek certification for themselves.
+The objective is for all modules to be compliant with the existing regulations for their country/region. However, we do intend to provide a certified library. This should be the responsibility of any applications that uses or will use Billy.
 
 # Get Billy
-You can obtain billy by downloading the latest [release](https://github.com/premium-minds/billy/releases) or by cloning the latest sources from [GitHub](https://github.com/premium-minds/Billy)
+You can obtain Billy by downloading the latest [release](https://github.com/premium-minds/billy/releases) or by cloning the latest sources from [GitHub](https://github.com/premium-minds/Billy)
 
 ## Maven projects
 Add the following maven dependency to your project `pom.xml`:
@@ -31,14 +31,14 @@ This guide combines an overview of Billy with a quick tutorial that helps you to
 ## Configuring billy's database
 Billy uses the [Java Persistency API](http://docs.oracle.com/javaee/6/tutorial/doc/bnbpz.html) and [Hibernate](http://www.hibernate.org/docs) to persist all of the billing information in a database.
 
-## Initiating billy
+## Initiating Billy
 Start by creating a new instance of Billy:
 
 ```java
 BillyPortugal billyPortugal = new BillyPortugal();
 ```
 
-This provides your application with quick access to all main features of billy. 
+This provides your application with quick access to all main features of Billy. 
 
 From here you can access:
 
@@ -47,7 +47,7 @@ From here you can access:
 3. Predefined taxes and contexts for the module(in this case billy-portugal).
 
 ### Bootstrap Billy
-Bootstrap incorporates entities that are essential for any application using one of billy's modules, for instance, the billy-portugal bootstrap provides you with all the contexts and taxes required for Portuguese legislation, providing an easy and quick start for new applications using billy.
+Bootstrap incorporates entities that are essential for any application using one of Billy's modules, for instance, the billy-portugal bootstrap provides you with all the contexts and taxes required for Portuguese legislation, providing an easy and quick start for new applications using Billy.
 
 To bootstrap your application:
 
