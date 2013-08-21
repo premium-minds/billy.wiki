@@ -56,7 +56,7 @@ To bootstrap your application:
 ## Builders
 In order to create a new entity in Billy you'll have to obtain an appropriate builder for the entity you wish to create. 
 
-The `Builders` class provides you with all the required builders for each entity. You can obtain them following way:
+`Builders` provides you with all the required builders for each entity. You can obtain them following way:
 ```java
 Builders builders = billyPortugal.builders();
 ```
@@ -89,7 +89,7 @@ invoiceBuilder.setBusinessUID(businessUID)
               .setSettlementDate(new Date());
 
 ```
-`businessUID` should be the `UID` of the previously persisted business entity.
+`businessUID` should be the `UID` of the previously persisted business entity, check how to persist an entity. ** ADD LINK **
 
 ### Building entities with builders
 Builders may receive other entities' builders. An example is the `business` entity which needs a builder to define its `address`.
@@ -118,14 +118,14 @@ This will create all required entities need for the `business`, in this case it 
 Services portugalServices = billyPortugal.services();
 ```
 
-###  Persistence 
-You''ll probably need to persist an entity. You can easily get all the CRUD operations available for each entity through `Persistence` class. 
+### Persistence
+You can easily get all the CRUD operations available for each entity through `PersistenceServices` class. 
 
 ```java
-Persistence persistence = portugalServices.persistence();
+PersistenceServices persistence = portugalServices.persistence();
 ```
 
-Save a new `business` in the database. This will build the entity then persisit it.
+Save a new `business` in the database. This will build the entity then persist it.
 ```java
 persistence.business().create(businessBuilder);
 ```
@@ -139,10 +139,12 @@ This encapsulates the needed parameters to issue your invoice, such as PrivateKe
 ```java
 PTIssuingParams invoiceParameters = PTIssuingParamsImpl();
 ```
-To set the PrivateKey and PublicKey you can use the provided `KeyGenerator` to generate your keys.
+To set the `PrivateKey` and `PublicKey` you can use the provided `KeyGenerator` to generate your keys.
 ```java
 KeyGenerator gen = new KeyGenerator("private/key/dir/pkey.pem");
+```
 
+```java
 invoiceParameters.setPrivateKey(gen.getPrivateKey());
 invoiceParameters.setPublicKey(gen.getPublicKey());
 invoiceParameters.setSeries("New Series");
