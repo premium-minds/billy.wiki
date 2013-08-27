@@ -62,10 +62,8 @@ In order to create a new entity in Billy you'll have to obtain an appropriate bu
 ```java
 Builders builders = billyPortugal.builders();
 ```
- 
-### Building Simple Entites
-Example of how to build a simple `address`:
 
+Example of how to build a simple `address`:
 ```java
 PTAddress.Builder addressBuilder = builders.createAddressBuilder();
 addressBuilder.setBuilding("Example Building")
@@ -77,9 +75,8 @@ addressBuilder.setBuilding("Example Building")
               .setStreetName("Example Street")
               .setRegion("Lisbon");
 ```
-### Building entities with a persisted entity
-In some cases the entity needed for the builder has to all ready be persisted. For example, the invoice builder receives the `UID` for a `business`. 
 
+In some cases the entity needed for the builder has to all ready be persisted. For example, the invoice builder receives the `UID` for a `business`. 
 ```java
 PTInvoice.Builder invoiceBuilder = builders.invoices().createInvoiceBuilder();
 invoiceBuilder.setBusinessUID(businessUID)
@@ -89,9 +86,7 @@ invoiceBuilder.setBusinessUID(businessUID)
 ```
 `businessUID` should be the `UID` of the previously persisted business entity, check how to persist an entity. ** ADD LINK **
 
-### Building entities with builders
 Builders may receive other entities' builders. An example is the `business` entity which needs a builder to define its `address`.
-
 ```java
 PTAddress.Builder addressBuilder = builders.createAddressBuilder();
 addressBuilder.setBuilding("Example Building")
@@ -103,8 +98,6 @@ businessBuilder.setAddress(addressBuilder)
                   // aditional sets...
                .setName("My Business");
 ```
-
-This will create all required entities need for the `business`, in this case it will first build the `address` using the `addressBuilder` and then create the new `business` entity.
 
 ## Services
 `BillyPortugal` provides you with the needed services for you application.
