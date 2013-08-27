@@ -65,8 +65,7 @@ Builders builders = billyPortugal.builders();
 
 Example of how to build a simple `address`:
 ```java
-PTAddress.Builder addressBuilder = builders.createAddressBuilder();
-addressBuilder.setBuilding("Example Building")
+builders.createAddressBuilder().setBuilding("Example Building")
               .setCity("Lisbon")
               .setNumber("1")
               .setISOCountry("PT")
@@ -78,23 +77,19 @@ addressBuilder.setBuilding("Example Building")
 
 In some cases the entity needed for the builder has to all ready be persisted. For example, the invoice builder receives the `UID` for a `business`. 
 ```java
-PTInvoice.Builder invoiceBuilder = builders.invoices().createInvoiceBuilder();
-invoiceBuilder.setBusinessUID(businessUID)
+builders.invoices().createInvoiceBuilder().setBusinessUID(businessUID)
                  // additional sets..
               .setSettlementDate(new Date());
-
 ```
 `businessUID` should be the `UID` of the previously persisted business entity, check how to persist an entity. ** ADD LINK **
 
-Builders may receive other entities' builders. An example is the `business` entity which needs a builder to define its `address`.
+Builders may receive other entities' builders. An example is the `business` entity which uses an address builder to define its `address`.
 ```java
-PTAddress.Builder addressBuilder = builders.createAddressBuilder();
-addressBuilder.setBuilding("Example Building")
+builders.createAddressBuilder().setBuilding("Example Building")
                   // aditional sets...
               .setRegion("Lisbon");
 
-PTBusiness.Builder businessBuilder = builders.configuration().createBusinessBuilder();
-businessBuilder.setAddress(addressBuilder)
+builders.configuration().createBusinessBuilder().setAddress(addressBuilder)
                   // aditional sets...
                .setName("My Business");
 ```
