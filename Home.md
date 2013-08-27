@@ -102,16 +102,17 @@ Services portugalServices = billyPortugal.services();
 ```
 
 ### Persistence
-You can easily get all the CRUD operations available for each entity through `PersistenceServices` class. 
+You can easily get all the CRUD operations available for each entity through `PersistenceServices`. 
 
 ```java
 PersistenceServices persistence = portugalServices.persistence();
 ```
 
-Save a new `business` in the database. This will build the entity then persist it.
+To save a new `business` in the database. 
 ```java
 persistence.business().create(businessBuilder);
 ```
+This will build the entity then persist it.
 
 ### Issuing Service
 To issue a new invoice you'll need its `builder` as well as all issuing parameters.
