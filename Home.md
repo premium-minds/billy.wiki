@@ -44,7 +44,9 @@ From here you can access:
 
 1. Builders
 2. Services
-3. Predefined taxes and contexts for the module(in this case billy-portugal).
+3. Taxes
+4. Contexts
+5. Customers
 
 ### Bootstrap Billy
 Bootstrap incorporates entities that are essential for any application using one of Billy's modules, for instance, the billy-portugal bootstrap provides you with all the contexts and taxes required for Portuguese legislation, providing an easy and quick start for new applications using Billy.
@@ -56,7 +58,7 @@ To bootstrap your application:
 ## Builders
 In order to create a new entity in Billy you'll have to obtain an appropriate builder for the entity you wish to create. 
 
-`Builders` provides you with all the required builders for each entity. You can obtain them following way:
+`Builders` provides you with all the required builders. You can obtain them following way:
 ```java
 Builders builders = billyPortugal.builders();
 ```
@@ -74,10 +76,6 @@ addressBuilder.setBuilding("Example Building")
               .setPostalCode("1000-100")
               .setStreetName("Example Street")
               .setRegion("Lisbon");
-```
-Build the new entity:
-```java
-PTAddress address = addressBuilder.build();
 ```
 ### Building entities with a persisted entity
 In some cases the entity needed for the builder has to all ready be persisted. For example, the invoice builder receives the `UID` for a `business`. 
@@ -105,10 +103,7 @@ businessBuilder.setAddress(addressBuilder)
                   // aditional sets...
                .setName("My Business");
 ```
-You can now create the new entity:
-```java
-PTBusiness business = businessBuilder.build();
-```
+
 This will create all required entities need for the `business`, in this case it will first build the `address` using the `addressBuilder` and then create the new `business` entity.
 
 ## Services
