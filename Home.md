@@ -23,7 +23,7 @@ Check out [sonatype repository](https://oss.sonatype.org/index.html#nexus-search
 ***
 
 # Get Started Guide
-This guide combines an overview of Billy with a quick tutorial that helps you to get started with it. This guide will focus on the billy-portugal module, the Portuguese implementation of Billy.
+This guide combines an overview of Billy with a quick tutorial that helps you to get started. It will focus on the billy-portugal module, the Portuguese implementation of Billy.
 
 ## Requirements
 
@@ -49,7 +49,7 @@ From here you can access:
 5. Customers
 
 ### Bootstrap Billy
-Bootstrap incorporates entities that are essential for any application using one of Billy's modules, for instance, the billy-portugal bootstrap provides you with all the contexts and taxes required for Portuguese legislation, providing an easy and quick start for new applications using Billy.
+Bootstrap incorporates entities that are essential for any application using Billy's, for instance, the billy-portugal bootstrap provides you with all the contexts and taxes required for Portuguese legislation, providing an easy and quick start for new applications using Billy.
 
 To bootstrap your application:
 
@@ -58,14 +58,14 @@ To bootstrap your application:
 ## Builders
 In order to create a new entity in Billy you'll have to obtain an appropriate builder for the entity you wish to create. 
 
-`Builders` provides you with all the required builders. You can obtain them following way:
+`Builders` provides you with all the available builders. You can obtain them following way:
 ```java
 Builders builders = billyPortugal.builders();
 ```
 
 Example of how to build a simple `address`:
 ```java
-builders.createAddressBuilder().setBuilding("Example Building")
+Builder<PTAddress> addressBuilder = builders.createAddressBuilder().setBuilding("Example Building")
               .setCity("Lisbon")
               .setNumber("1")
               .setISOCountry("PT")
@@ -75,13 +75,13 @@ builders.createAddressBuilder().setBuilding("Example Building")
               .setRegion("Lisbon");
 ```
 
-In some cases the entity needed for the builder has to all ready be persisted. For example, the invoice builder receives the `UID` for a `business`. 
+In some cases we need to build the new entity with with priviously peristed entities. An example is the invoice builder which receives the `UID` for a `business`. 
 ```java
 builders.invoices().createInvoiceBuilder().setBusinessUID(businessUID)
                  // additional sets..
               .setSettlementDate(new Date());
 ```
-`businessUID` should be the `UID` of the previously persisted business entity, check how to persist an entity. ** ADD LINK **
+`businessUID` should be the `UID` of the persisted business entity. To persist an entity, check how to persist an entity. ** ADD LINK **
 
 Builders may receive other entities' builders. An example is the `business` entity which uses an address builder to define its `address`.
 ```java
@@ -102,17 +102,39 @@ Services portugalServices = billyPortugal.services();
 ```
 
 ### Persistence
-You can easily get all the CRUD operations available for each entity through `PersistenceServices`. 
-
+You can easily get all the CRUD operations available for each entity through Billy's `PersistenceServices`. 
 ```java
-PersistenceServices persistence = portugalServices.persistence();
+PersistenceServices persistenceServices = portugalServices.entities();
 ```
-
+#### Create an Entity
 To save a new `business` in the database. 
 ```java
-persistence.business().create(businessBuilder);
+persistenceServices.business().create(businessBuilder);
 ```
 This will build the entity then persist it.
+
+#### Update an Entity
+Some entities can be updated with new information after being stored in the database.
+
+First we must obtain the previously persisted entity by its `UID`:
+```java
+PTBusiness business = persistenceServices.business().get(businessUID);
+```
+
+After obtaining the entity we must rebuild it with the new desired information. 
+To do this we need to create a new builder with the information of the previous entity.
+
+```java
+Builder<PTBusiness> businessBuilder = builders.configuration().createBusinessBuilder(business);
+
+// some change                                       
+businessBuilder.setName("New Business Name");
+```
+
+Finally, we use the persistence services to update the entity in the database.
+```java
+persistenceServices.business().update(businessBuilder);
+```
 
 ### Issuing Service
 To issue a new invoice you'll need its `builder` as well as all issuing parameters.
