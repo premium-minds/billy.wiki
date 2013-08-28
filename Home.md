@@ -77,9 +77,9 @@ Builder<PTAddress> addressBuilder = builders.createAddressBuilder().setBuilding(
 
 In some cases we need to build the new entity with with priviously peristed entities. An example is the invoice builder which receives the `UID` for a `business`. 
 ```java
-builders.invoices().createInvoiceBuilder().setBusinessUID(businessUID)
-                 // additional sets..
-              .setSettlementDate(new Date());
+Builder<PTInvoice> invoiceBuilder = builders.invoices().createInvoiceBuilder();
+
+invoiceBuilder.setBusinessUID(businessUID);
 ```
 `businessUID` should be the `UID` of the persisted business entity. To persist an entity, check how to persist an entity. ** ADD LINK **
 
