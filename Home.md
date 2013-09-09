@@ -134,10 +134,11 @@ You can export a previously issued invoice to pdf format. First you'll need to c
 
 ```java
 InputStream xslInputStream = new FileInputStream("xsl/path/file.xsl");
-PTInvoiceTemplateBundle templateBundle = new PTInvoiceTemplateBundle("logo/path/logo.png", xslInputStream, "Software Certification ID");
+PTInvoiceTemplateBundle templateBundle = new PTInvoiceTemplateBundle("logo/path/logo.png", xslInputStream,
+                                                        "file/to/export.pdf", "Software Certification ID");
 ```
 
-The `TemplateBundle` encapsulates the configuration details for your pdf format.
+The `TemplateBundle` encapsulates the configuration details for your pdf.
 
 Then you need to create a new PDFExportRequest with the issued invoices' `UID`:
 
