@@ -117,6 +117,16 @@ After defining the all the parameters you simple issue the document:
 ```java
 billyPortugal.invoices().issue(invoiceBuilder, paramaters);
 ```
-## Export service
-### SAF-T
+## SAFT-T export service
+You can export the SAF-T(PT) xml file containing all the billing information for an application and a business during a given period. You'll need to specify the application's and the business `UID`, the certificate number for the SAF-T(PT) file and the period of time that you wish to export.
+
+```java
+// one month period
+Date startDate = new Date("01-01-2013");
+Date endDate = new Date("01-02-2013");
+
+billyPortugal.saft().export(application.getUID(), business.getUID(), 
+                          "Certification Number", startDate, endDate);
+```
+
 ### PDF
