@@ -122,8 +122,9 @@ You can export the SAF-T(PT) xml file containing all the billing information for
 
 ```java
 // one month period
-Date startDate = new Date("01-01-2013");
-Date endDate = new Date("01-02-2013");
+SimpleDateFormat dateFormat = new SimpleDateFormat("dd-mm-yyyy");
+Date startDate = dateFormat.parse("01-01-2013");
+Date endDate = dateFormat.parse("01-02-2013");
 
 billyPortugal.saft().export(application.getUID(), business.getUID(), 
                           "Certification Number", startDate, endDate);
