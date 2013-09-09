@@ -129,5 +129,18 @@ Date endDate = dateFormat.parse("01-02-2013");
 billyPortugal.saft().export(application.getUID(), business.getUID(), 
                           "Certification Number", startDate, endDate);
 ```
+## Export invoice to PDF
+You can export a previously issued invoice to pdf format. First you'll need to create a new instance of a `TemplateBundle` for an invoice:
 
-### PDF
+```java
+InputStream xslInputStream = new FileInputStream("xsl/path/file.xsl");
+PTInvoiceTemplateBundle templateBundle = new PTInvoiceTemplateBundle("logo/path/logo.png", xslInputStream, "Software Certification ID");
+```
+
+The `TemplateBundle` encapsulates the configuration details for your pdf format.
+
+Then you need to create a new PDFExportRequest with the issued invoices' `UID`:
+
+```java
+billyPortugal.invoices().pdfExport(new PTInvoicePDFExportRequest(invoice.getUID(), templateBundle));
+```
