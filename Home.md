@@ -203,7 +203,7 @@ This encapsulates the needed parameters to issue your invoice, such as PrivateKe
 PTIssuingParams paramaters = PTIssuingParams.Util.newInstance();
 ```
 
-You can use the provided `KeyGenerator` to generate your keys.
+You can use the provided KeyGenerator to generate your keys.
 ```java
 KeyGenerator gen = new KeyGenerator("private/key/dir/pkey.pem");
 ```
@@ -220,7 +220,7 @@ After defining the all the parameters you simple issue the document:
 billyPortugal.invoices().issue(invoiceBuilder, paramaters);
 ```
 ## SAFT-T export service
-You can export the SAF-T(PT) xml file containing all the billing information for an application and a business during a given period. You'll need to specify the application's and the business `UID`, the certificate number for the SAF-T(PT) file and the period of time that you wish to export.
+You can export the SAF-T(PT) xml file containing all the billing information for an application and a business during a given period. You'll need to specify the application's and the business UID, the certificate number for the SAF-T(PT) file and the period of time that you wish to export.
 
 ```java
 // one month period
@@ -231,20 +231,19 @@ Date endDate = dateFormat.parse("01-02-2013");
 billyPortugal.saft().export(application.getUID(), business.getUID(), 
                           "Certification Number", startDate, endDate);
 ```
-****
+
 ## Export invoice to PDF
-You can export a previously issued invoice to pdf format. First you'll need to create a new instance of a `TemplateBundle` for an invoice:
+You can export a previously issued invoice to pdf format. First you'll need to create a new instance of a `TemplateBundle` for an invoice. The `TemplateBundle` encapsulates the configuration details for your pdf:
 
 ```java
 InputStream xslInputStream = new FileInputStream("xsl/path/file.xsl");
 PTInvoiceTemplateBundle templateBundle = new PTInvoiceTemplateBundle("logo/path/logo.png", xslInputStream,
-                                                        "file/to/export.pdf", "Software Certification ID");
+                                                     "Software Certification ID");
 ```
 
-The `TemplateBundle` encapsulates the configuration details for your pdf.
-
-Then you need to create a new PDFExportRequest with the issued invoices' `UID`:
+Then you need to create a new PDFExportRequest with the issued invoice UID, the TemplateBundle and where you want to export the new pdf to:
 
 ```java
-billyPortugal.invoices().pdfExport(new PTInvoicePDFExportRequest(invoice.getUID(), templateBundle));
+billyPortugal.invoices().pdfExport(new PTInvoicePDFExportRequest(
+                                            invoice.getUID(), templateBundle, "path/to/export.pdf" ));
 ```
