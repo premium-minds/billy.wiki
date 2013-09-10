@@ -59,6 +59,7 @@ Obtain the builder and fill it with the required values:
 ```java
 PTContact.Builder contactBuilder = billyPortugal.contacts().builder();
 ```
+
 ```java
 contactBuilder.setName("Bob Conner")
               .setTelephone("219211231");
@@ -89,6 +90,7 @@ Naturally, an invoice requires a `business` and a `customer`. These entities nee
 ```java
 PTBusiness.Builder businessBuilder = billyPortugal.businesses().builder();
 ```
+
 ```java
 businessBuilder.addApplication(applicationBuilder) 
                .addContact(contactBuilder, true) 
@@ -97,11 +99,13 @@ businessBuilder.addApplication(applicationBuilder)
                .setCommercialName("Business, INC")
                .setFinancialID("500003564", "PT");
 ```
+
 The `business` needs an address!
 ### Creating a new address
 ```java
 PTAddress.Builder addressBuilder = billyPortugal.addresses().builder();
 ```
+
 ```java
 addressBuilder.setStreetName("Av. 5 de Outubro")
               .setNumber("2")
@@ -116,12 +120,10 @@ Add the new address to the `business`
 businessBuilder.setAddress(addressBuilder)
                .setBillingAddress(addressBuilder);
 ```
-
 After populating the `businessBuilder` we can persist it in Billy's database:
 ```java
 PTBusiness business = billyPortugal.businesses().persistence().create(businessBuilder);
 ```
-
 ### Create a new Customer
 The process of creating a new `customer` is similar to creating a `business`:
 ```java
