@@ -3,7 +3,7 @@ Billy is a billing library for applications providing them with ability to creat
 Billy was built to be easily extended to support additional taxing systems for different countries. 
 Billy's core module was based on the OECD's SAF-T schema, providing a standard module from which one can extend and further develop to support new modules for different legislation.
 
-The objective is for all modules to be compliant with the existing regulations for their country/region. However, we do intend to provide a certified library. This should be the responsibility of any application that uses or will use Billy.
+The objective is for all modules to be compliant with the existing regulations for their country/region. However, we do not intend to provide a certified library. This should be the responsibility of any application that uses or will use Billy.
 
 # Get Billy
 You can obtain Billy by downloading the latest [release](https://github.com/premium-minds/billy/releases) or by cloning the latest sources from [GitHub](https://github.com/premium-minds/Billy)
