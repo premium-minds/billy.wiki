@@ -57,22 +57,22 @@ Each application will need to have at least one contact, so we'll start by creat
 ### Create a new contact
 
 Obtain the builder and fill it with the required values: 
+
 ```java
 PTContact.Builder contactBuilder = billyPortugal.contacts().builder();
 ```
-
 Set the builder with your customer's information:
+
 ```java
 contactBuilder.setName("Bob Conner")
               .setTelephone("219211231");
 ```
-
 Now you can add the customer to the new application:
+
 ```java
 applicationBuilder.addContact(contactBuilder)
                   .setMainContact(contactBuilder);
 ```
-
 ## Creating a new invoice
 Billy's main focus is to manage invoices, so to create a new invoice, we'll start by getting the appropriate builder:
 ```java
