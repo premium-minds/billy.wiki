@@ -43,7 +43,7 @@ First obtain the application builder:
 PTApplication.Builder applicationBuilder = billyPortugal.applications().builder();
 ```
 
-Populate with the application's information:
+Populate it with the application's information:
 ```java
 applicationBuilder.setDeveloperCompanyName("Premium Minds")
                   .setDeveloperCompanyTaxIdentifier("12345789")
@@ -52,24 +52,40 @@ applicationBuilder.setDeveloperCompanyName("Premium Minds")
                   .setVersion("1.0")
                   .setApplicationKeysPath(new URL("http://www.keys.path"));
 ```
-Each application will need to have at least one contact, so we'll start by create a contact for it.
+Each application will need to have at least one contact, so we'll start by creating it.
 
 ### Create a new contact
-First obtain the builder and populate it with the required values: 
+Obtain the builder and fill it with the required values: 
 ```java
 PTContact.Builder contactBuilder = billyPortugal.contacts().builder();
 
-contactBuilder.setName("Bob Marley")
+contactBuilder.setName("Bob Conner")
               .setTelephone("219211231");
 ```
 
-Then add the `contactBuilder` to the application:
+Now you can add it to the application:
 ```java
 applicationBuilder.addContact(contactBuilder)
                   .setMainContact(contactBuilder);
 ```
 
-## Creating a new Business
+## Creating a new invoice
+We'll start by getting the appropriate builder:
+```java
+PTInvoice.Builder invoiceBuilder = billyPortugal.invoices().builder();
+```
+Lets define the simple parameters of the invoice:
+```java
+invoiceBuilder.setSelfBilled(false)
+              .setCancelled(false)
+              .setBilled(false)
+              .setDate(new Date())
+              .setSourceId("Source ID")
+              .setSourceBilling(SourceBilling.P);
+```
+Naturally, an invoice requires a `business` and a `customer`. These entities need to be first persisted and then added to the invoice.
+
+### Creating a new Business
 ```java
 PTBusiness.Builder businessBuilder = billyPortugal.businesses().builder();
 
@@ -80,37 +96,56 @@ businessBuilder.addApplication(applicationBuilder)
                .setCommercialName("Business, INC")
                .setFinancialID("500003564", "PT");
 ```
-
-A `business` needs an address!
-
-## Creating a new address
-
-.setAddress(address).setBillingAddress(address)
-
-## Creating a new invoice
-To create a new invoice we first must obtain a its builder.
+The `business` needs an address!
+### Creating a new address
 ```java
-PTInvoice.Builder invoiceBuilder = billyPortugal.invoices().builder();
+PTAddress.Builder addressBuilder = billyPortugal.addresses().builder();
+
+addressBuilder.setStreetName("Av. 5 de Outubro")
+              .setNumber("2")
+              .setPostalCode("1000-100")
+              .setCity("Lisbon")
+              .setISOCountry("Portugal")
+              .setDetails("Av. 5 de Outubro Nº 2 1000-100 Lisboa");
 ```
 
-We'll start by defining the simple parameters of an invoice:
+Add the new address to the `business`
 ```java
-invoiceBuilder.setSelfBilled(false)
-              .setCancelled(false)
-              .setBilled(false)
-              .setDate(new Date())
-              .setSourceId("Source ID")
-              .setSourceBilling(SourceBilling.P);
+businessBuilder.setAddress(addressBuilder)
+               .setBillingAddress(addressBuilder);
 ```
 
-Naturally, an invoice requires a `business` and a `customer`. These entities need to be first persisted and then added to the invoice.
+After populating the `businessBuilder` we can persist it in Billy's database:
+```java
+PTBusiness business = billyPortugal.businesses().persistence().create(businessBuilder);
+```
 
-### Creating a Business
-.setBusinessUID(business.getUID())
+### Create a new Customer
+The process of creating a new `customer` is similar to creating a `business`:
+```java
+PTCustomer.Builder customerBuilder = billyPortugal.customers().builder();
+```
+For the sake of simplicity, we'll reuse the previously defined `addressBuilder` and `contactBuilder` used in the `business` creation:
+```java	
+customerBuilder.setName("John Conner")
+               .setTaxRegistrationNumber("123456789", "PT")
+               .addAddress(addressBuilder, true)
+               .setBillingAddress(addressBuilder)
+               .setShippingAddress(addressBuilder)
+               .setHasSelfBillingAgreement(false)
+               .addContact(contactBuilder);
+```
 
-### Creating a Customer
-.setCustomerUID(customer.getUID())
+Now we can persist it in Billy's database:
+```java
+PTCustomer customer = billyPortugal.customers().persistence().create(customerBuilder);
+```
 
+After creating and persisting the customer and the business in the database, we must add them to the invoice:
+```java
+invoiceBuilder.setBusinessUID(business.getUID())
+              .setCustomerUID(customer.getUID());
+```
 
 #### NOT DONE
 .addPayment(paymentBuilder) // need to create a payment builder first 
@@ -157,11 +192,7 @@ businessBuilder.addApplication(application)
                .setCommercialName("Business, Inc")
                .setFinancialID("123456789", "PT");
 ```
-Then save it in the database. 
-```java
-PTBusiness business = billyPortugal.businesses().persistence().create(businessBuilder);
-```
-This will build the `business`, checking if all fields are correct, and then it will store the built entity in the database.
+
 
 Then just set the new invoice builder with the `business` UID(unique identifier).
 ```java
