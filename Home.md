@@ -233,7 +233,7 @@ billyPortugal.saft().export(application.getUID(), business.getUID(),
 ```
 
 ## Export invoice to PDF
-You can export a previously issued invoice to pdf format. First you'll need to create a new instance of a `TemplateBundle` for an invoice. The `TemplateBundle` encapsulates the configuration details for your pdf:
+You can export a previously issued invoice to pdf format. First you'll need to create a new instance of a TemplateBundle for an invoice. The TemplateBundle encapsulates the configuration details for your pdf:
 
 ```java
 InputStream xslInputStream = new FileInputStream("xsl/path/file.xsl");
