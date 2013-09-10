@@ -24,7 +24,7 @@ Check out [sonatype repository](https://oss.sonatype.org/index.html#nexus-search
 # Bootstrap Billy
 Bootstrap incorporates entities that are essential for any application using Billy, for instance, the billy-portugal bootstrap provides you with all the contexts and taxes available for Portuguese legislation, providing an easy and quick start for new applications using Billy.
 
-To bootstrap your application: ** ADD HERE **
+Just run `main()` from `PortugalBootstrap` to bootstrap Billy.
 
 # Get Started Guide
 This guide combines an overview of Billy with a quick tutorial that helps you to get started.
@@ -36,24 +36,65 @@ Start by creating a new instance of Billy(in this case the Portugal module):
 BillyPortugal billyPortugal = new BillyPortugal();
 ```
 This provides access to builders, issuing services, persistence services and export services for each available entity in Billy.
+
+## Creating the new application
+First obtain the application builder:
+```java
+PTApplication.Builder applicationBuilder = billyPortugal.applications().builder();
+```
+
+Popuputalte with the applications info:
+```java
+applicationBuilder.setDeveloperCompanyName("Premium Minds")
+           .setDeveloperCompanyTaxIdentifier("12345789")
+           .setSoftwareCertificationNumber(123)
+           .setName("Billy")
+           .setVersion("1.0")
+           .setApplicationKeysPath(new URL("http://www.keys.path"));
+```
+
+A application need the to have a contact so we'll create a new contact entity and add it to the application:
+
+### Create a new contact
+First get the builder and populate it with the necessary values: 
+```java
+PTContact.Builder contactBuilder = billyPortugal.contacts().builder();
+
+contactBuilder.setName("Bob Marley")
+              .setTelephone("219211231");
+
+The add the newly create contact builder to the application:
+```java
+applicationBuilder.addContact(contactBuilder)
+                  .setMainContact(contactBuilder);
+```
 ## Creating a new invoice
-To create a new invoice we first must obtain a new invoice builder.
+To create a new invoice we first must obtain a its builder.
 ```java
 PTInvoice.Builder invoiceBuilder = billyPortugal.invoices().builder();
 ```
-Next you'll need to defined the required fields to build the new invoice, such as:
+
+We'll start by defining the simple parameters of an invoice:
 ```java
-invoiceBuilder.addPayment(paymentBuilder) // need to create a payment builder first 
-              .setSelfBilled(false)
+invoiceBuilder.setSelfBilled(false)
               .setCancelled(false)
               .setBilled(false)
-              .setBusinessUID(business.getUID())
-              .setCustomerUID(customer.getUID())
               .setDate(new Date())
               .setSourceId("Source ID")
               .setSourceBilling(SourceBilling.P);
 ```
 
+Naturally, an invoice requires a `business` and a `customer`. These entities need to be first persisted and then added to the invoice.
+
+### Creating a Business
+.setBusinessUID(business.getUID())
+
+### Creating a Customer
+.setCustomerUID(customer.getUID())
+
+
+#### NOT DONE
+.addPayment(paymentBuilder) // need to create a payment builder first 
 ### Builders as arguments
 Some arguments of the invoice are other entities builders, example of this is the invoice entry.
 First get the builder:
