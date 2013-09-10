@@ -55,23 +55,26 @@ applicationBuilder.setDeveloperCompanyName("Premium Minds")
 Each application will need to have at least one contact, so we'll start by creating it.
 
 ### Create a new contact
+
 Obtain the builder and fill it with the required values: 
 ```java
 PTContact.Builder contactBuilder = billyPortugal.contacts().builder();
 ```
 
+Set the builder with your customer's information:
 ```java
 contactBuilder.setName("Bob Conner")
               .setTelephone("219211231");
 ```
-Now you can add it to the application:
+
+Now you can add the customer to the new application:
 ```java
 applicationBuilder.addContact(contactBuilder)
                   .setMainContact(contactBuilder);
 ```
 
 ## Creating a new invoice
-We'll start by getting the appropriate builder:
+Billy's main focus is to manage invoices, so to create a new invoice, we'll start by getting the appropriate builder:
 ```java
 PTInvoice.Builder invoiceBuilder = billyPortugal.invoices().builder();
 ```
@@ -84,14 +87,13 @@ invoiceBuilder.setSelfBilled(false)
               .setSourceId("Source ID")
               .setSourceBilling(SourceBilling.P);
 ```
-Naturally, an invoice requires a `business` and a `customer`. These entities need to be first persisted and then added to the invoice.
+Naturally, an invoice requires a business and a customer. These entities need to be first persisted and then their UID is set in the invoice.
 
 ### Creating a new Business
+As always we first obtain the builder and populated with the required values:
 ```java
 PTBusiness.Builder businessBuilder = billyPortugal.businesses().builder();
-```
 
-```java
 businessBuilder.addApplication(applicationBuilder) 
                .addContact(contactBuilder, true) 
                .setMainContactUID(contactBuilder.build().getUID())
@@ -100,13 +102,10 @@ businessBuilder.addApplication(applicationBuilder)
                .setFinancialID("500003564", "PT");
 ```
 
-The `business` needs an address!
-### Creating a new address
+#### Creating a new address
+You'll notice that the new business requires an address builder!
 ```java
 PTAddress.Builder addressBuilder = billyPortugal.addresses().builder();
-```
-
-```java
 addressBuilder.setStreetName("Av. 5 de Outubro")
               .setNumber("2")
               .setPostalCode("1000-100")
