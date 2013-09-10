@@ -55,15 +55,10 @@ applicationBuilder.setDeveloperCompanyName("Premium Minds")
 Each application will need to have at least one contact, so we'll start by creating it.
 
 ### Create a new contact
-
 Obtain the builder and fill it with the required values: 
-
 ```java
 PTContact.Builder contactBuilder = billyPortugal.contacts().builder();
-```
-Set the builder with your customer's information:
 
-```java
 contactBuilder.setName("Bob Conner")
               .setTelephone("219211231");
 ```
