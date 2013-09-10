@@ -215,12 +215,12 @@ invoiceParameters.setSeries("New Series");
 ```
 
 ### Issuing the document
-After defining the all the parameters you simple issue the document:
+After defining the all the parameters you simply issue the document:
 ```java
 billyPortugal.invoices().issue(invoiceBuilder, paramaters);
 ```
 ## SAFT-T export service
-You can export the SAF-T(PT) xml file containing all the billing information for an application and a business during a given period. You'll need to specify the application's and the business UID, the certificate number for the SAF-T(PT) file and the period of time that you wish to export.
+You can export the SAF-T(PT) xml file containing all the billing information for an application and a business during a given period. You'll need to specify the application's and the business's UID, the certificate number for the SAF-T(PT) file and the period of time that you wish to export.
 
 ```java
 // one month period
@@ -244,6 +244,6 @@ PTInvoiceTemplateBundle templateBundle = new PTInvoiceTemplateBundle("logo/path/
 Then you need to create a new PDFExportRequest with the issued invoice UID, the TemplateBundle and where you want to export the new pdf to:
 
 ```java
-billyPortugal.invoices().pdfExport(new PTInvoicePDFExportRequest(
-                                            invoice.getUID(), templateBundle, "path/to/export.pdf" ));
+billyPortugal.invoices().pdfExport(
+             new PTInvoicePDFExportRequest(invoice.getUID(), templateBundle, "path/to/export.pdf" ));
 ```
