@@ -43,9 +43,15 @@ PTInvoice.Builder invoiceBuilder = billyPortugal.invoices().builder();
 ```
 Next you'll need to defined the required fields to build the new invoice, such as:
 ```java
-invoiceBuilder.setDate(date)
-              // additional sets
-             .setCurrency(currency);
+invoiceBuilder.addPayment(paymentBuilder) // need to create a payment builder first 
+              .setSelfBilled(false)
+              .setCancelled(false)
+              .setBilled(false)
+              .setBusinessUID(business.getUID())
+              .setCustomerUID(customer.getUID())
+              .setDate(new Date())
+              .setSourceId("Source ID")
+              .setSourceBilling(SourceBilling.P);
 ```
 
 ### Builders as arguments
@@ -54,19 +60,22 @@ First get the builder:
 ```java
 PTInvoiceEntry.Builder entryBuilder = billyPortugal.invoices().entryBuilder();
 ```
-
 Set the required fields:
 ```java
-entryBuilder.setQuantity(new BigDecimal(20))
-	    // etc...
-	    .setDescription("Some entry");
+entryBuilder.setAmountType(AmountType.WITH_TAX)
+            .setCurrency(Currency.getInstance("EUR"))
+            .setDescription(product.getDescription())
+            .setProductUID(product.getUID())
+            .setContextUID(billyPortugal.contexts().portugal().allRegions().getUID())
+            .setQuantity("10")
+            .setTaxPointDate(new Date())
+            .setUnitAmount(AmountType.WITH_TAX, "100")
+            .setUnitOfMeasure(product.getUnitOfMeasure());
 ```
-
-After just add it to the invoice:
+Now we can add this entry to the invoice:
 ```java
 invoiceBuilder.addEntry(entryBuilder);
 ```
-
 ### Previously persisted entities.
 Some cases we need to build the new entity with with previously persisted entities, case of the `business` and `customer` fields of the invoice.
 
@@ -79,6 +88,14 @@ Populate it with required values:
 businessBuilder.setCommercialName("Some Business, INC")
                // etc...
               .setName("Business");
+businessBuilder.addApplication(application)
+               .addContact(contactBuilder, true)
+               .setAddress(addressBuilder)
+               .setBillingAddress(addressBuilder)
+               .setMainContactUID(contactBuilder.build().getUID())
+               .setName("Business")
+               .setCommercialName("Business, Inc")
+               .setFinancialID("123456789", "PT");
 ```
 Then save it in the database. 
 ```java
