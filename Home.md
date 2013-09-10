@@ -58,11 +58,11 @@ Each application will need to have at least one contact, so we'll start by creat
 Obtain the builder and fill it with the required values: 
 ```java
 PTContact.Builder contactBuilder = billyPortugal.contacts().builder();
-
+```
+```java
 contactBuilder.setName("Bob Conner")
               .setTelephone("219211231");
 ```
-
 Now you can add it to the application:
 ```java
 applicationBuilder.addContact(contactBuilder)
@@ -88,7 +88,8 @@ Naturally, an invoice requires a `business` and a `customer`. These entities nee
 ### Creating a new Business
 ```java
 PTBusiness.Builder businessBuilder = billyPortugal.businesses().builder();
-
+```
+```java
 businessBuilder.addApplication(applicationBuilder) 
                .addContact(contactBuilder, true) 
                .setMainContactUID(contactBuilder.build().getUID())
@@ -100,7 +101,8 @@ The `business` needs an address!
 ### Creating a new address
 ```java
 PTAddress.Builder addressBuilder = billyPortugal.addresses().builder();
-
+```
+```java
 addressBuilder.setStreetName("Av. 5 de Outubro")
               .setNumber("2")
               .setPostalCode("1000-100")
