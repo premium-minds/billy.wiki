@@ -15,7 +15,7 @@ Add the following maven dependency to your project `pom.xml`:
 <dependency>
   <groupId>com.premiumminds</groupId>
   <artifactId>billy-portugal</artifactId>
-  <version>1.0-SNAPSHOT</version>
+  <version>1.0-SNAPSHOT</version> <!-- UPDATE THIS -->
 </dependency>
 ```
 Check out [sonatype repository](https://oss.sonatype.org/index.html#nexus-search;quick~billy) for latest snapshots and releases.
@@ -31,7 +31,7 @@ This guide combines an overview of Billy with a quick tutorial that helps you to
 We'll follow the process of creating and issuing an invoice and then export it to pdf and to SAF-T(PT) xml format.
 
 ## Initiating Billy
-Start by creating a new instance of Billy(in this case the Portugal module):
+Start by creating a new instance of Billy:
 ```java
 BillyPortugal billyPortugal = new BillyPortugal();
 ```
@@ -43,31 +43,50 @@ First obtain the application builder:
 PTApplication.Builder applicationBuilder = billyPortugal.applications().builder();
 ```
 
-Popuputalte with the applications info:
+Populate with the application's information:
 ```java
 applicationBuilder.setDeveloperCompanyName("Premium Minds")
-           .setDeveloperCompanyTaxIdentifier("12345789")
-           .setSoftwareCertificationNumber(123)
-           .setName("Billy")
-           .setVersion("1.0")
-           .setApplicationKeysPath(new URL("http://www.keys.path"));
+                  .setDeveloperCompanyTaxIdentifier("12345789")
+                  .setSoftwareCertificationNumber(123)
+                  .setName("Billy")
+                  .setVersion("1.0")
+                  .setApplicationKeysPath(new URL("http://www.keys.path"));
 ```
-
-A application need the to have a contact so we'll create a new contact entity and add it to the application:
+Each application will need to have at least one contact, so we'll start by create a contact for it.
 
 ### Create a new contact
-First get the builder and populate it with the necessary values: 
+First obtain the builder and populate it with the required values: 
 ```java
 PTContact.Builder contactBuilder = billyPortugal.contacts().builder();
 
 contactBuilder.setName("Bob Marley")
               .setTelephone("219211231");
+```
 
-The add the newly create contact builder to the application:
+Then add the `contactBuilder` to the application:
 ```java
 applicationBuilder.addContact(contactBuilder)
                   .setMainContact(contactBuilder);
 ```
+
+## Creating a new Business
+```java
+PTBusiness.Builder businessBuilder = billyPortugal.businesses().builder();
+
+businessBuilder.addApplication(applicationBuilder) 
+               .addContact(contactBuilder, true) 
+               .setMainContactUID(contactBuilder.build().getUID())
+               .setName("Business")
+               .setCommercialName("Business, INC")
+               .setFinancialID("500003564", "PT");
+```
+
+A `business` needs an address!
+
+## Creating a new address
+
+.setAddress(address).setBillingAddress(address)
+
 ## Creating a new invoice
 To create a new invoice we first must obtain a its builder.
 ```java
