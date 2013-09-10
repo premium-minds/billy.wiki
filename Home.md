@@ -109,17 +109,17 @@ addressBuilder.setStreetName("Av. 5 de Outubro")
               .setDetails("Av. 5 de Outubro Nº 2 1000-100 Lisboa");
 ```
 
-Add the new address to the `business`
+Add the new address to the business
 ```java
 businessBuilder.setAddress(addressBuilder)
                .setBillingAddress(addressBuilder);
 ```
-After populating the `businessBuilder` we can persist it in Billy's database:
+After populating the businessBuilder we can persist it in Billy's database:
 ```java
 PTBusiness business = billyPortugal.businesses().persistence().create(businessBuilder);
 ```
 ### Create a new Customer
-The process of creating a new `customer` is similar to creating a `business`:
+The process of creating a new customer is similar to creating a `business`:
 ```java
 PTCustomer.Builder customerBuilder = billyPortugal.customers().builder();
 ```
@@ -146,11 +146,10 @@ invoiceBuilder.setBusinessUID(business.getUID())
               .setCustomerUID(customer.getUID());
 ```
 
-#### NOT DONE
-.addPayment(paymentBuilder) // need to create a payment builder first 
-### Builders as arguments
-Some arguments of the invoice are other entities builders, example of this is the invoice entry.
-First get the builder:
+### Creating new Invoice Entries
+An invoice has one or more entries. Each entry has all information about the good/product such as price, currency, description, etc.
+
+To create a new entry we first first obtain the builder:
 ```java
 PTInvoiceEntry.Builder entryBuilder = billyPortugal.invoices().entryBuilder();
 ```
@@ -158,44 +157,40 @@ Set the required fields:
 ```java
 entryBuilder.setAmountType(AmountType.WITH_TAX)
             .setCurrency(Currency.getInstance("EUR"))
-            .setDescription(product.getDescription())
-            .setProductUID(product.getUID())
             .setContextUID(billyPortugal.contexts().portugal().allRegions().getUID())
             .setQuantity("10")
             .setTaxPointDate(new Date())
-            .setUnitAmount(AmountType.WITH_TAX, "100")
+            .setUnitAmount(AmountType.WITH_TAX, "100");   
+```
+
+#### Creating a new Product
+Again create and populate the product builder:
+```java
+PTProduct.Builder productBuilder = billyPortugal.products().builder();
+
+productBuilder.setDescription(description)
+              .setNumberCode("1")
+              .setProductCode("1")
+              .setType(ProductType.GOODS)
+              .setUnitOfMeasure("kg")
+              .addTaxUID(billyPortugal.taxes().continent().normal().getUID());
+```
+
+Pesiste the product:
+```java
+PTProduct product = billyPortugal.products().persistence().create(product);
+```
+
+Now add the product to the invoice entry:
+```java
+entryBuilder.setProductUID(product.getUID())
+            .setDescription(product.getDescription())
             .setUnitOfMeasure(product.getUnitOfMeasure());
 ```
-Now we can add this entry to the invoice:
+
+We can then add this entry to the invoice:
 ```java
 invoiceBuilder.addEntry(entryBuilder);
-```
-### Previously persisted entities.
-Some cases we need to build the new entity with with previously persisted entities, case of the `business` and `customer` fields of the invoice.
-
-Let's create a new business. First we get the builder:
-```java
-PTBusiness.Builder businessBuilder = billyPortugal.businesses().builder();
-```
-Populate it with required values:
-```java
-businessBuilder.setCommercialName("Some Business, INC")
-               // etc...
-              .setName("Business");
-businessBuilder.addApplication(application)
-               .addContact(contactBuilder, true)
-               .setAddress(addressBuilder)
-               .setBillingAddress(addressBuilder)
-               .setMainContactUID(contactBuilder.build().getUID())
-               .setName("Business")
-               .setCommercialName("Business, Inc")
-               .setFinancialID("123456789", "PT");
-```
-
-
-Then just set the new invoice builder with the `business` UID(unique identifier).
-```java
-invoiceBuilder.setBusinessUID(business.getUID());
 ```
 
 ## Issuing Service
@@ -236,6 +231,7 @@ Date endDate = dateFormat.parse("01-02-2013");
 billyPortugal.saft().export(application.getUID(), business.getUID(), 
                           "Certification Number", startDate, endDate);
 ```
+****
 ## Export invoice to PDF
 You can export a previously issued invoice to pdf format. First you'll need to create a new instance of a `TemplateBundle` for an invoice:
 
