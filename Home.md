@@ -123,8 +123,9 @@ The process of creating a new `customer` is similar to creating a `business`:
 ```java
 PTCustomer.Builder customerBuilder = billyPortugal.customers().builder();
 ```
-For the sake of simplicity, we'll reuse the previously defined `addressBuilder` and `contactBuilder` used in the `business` creation:
-```java	
+For the sake of simplicity, we'll reuse the previously defined addressBuilder and contactBuilder used in the business creation:
+
+```java
 customerBuilder.setName("John Conner")
                .setTaxRegistrationNumber("123456789", "PT")
                .addAddress(addressBuilder, true)
