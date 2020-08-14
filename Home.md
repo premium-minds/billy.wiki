@@ -15,7 +15,7 @@ Add the following maven dependency to your project `pom.xml`:
 <dependency>
   <groupId>com.premiumminds</groupId>
   <artifactId>billy-portugal</artifactId>
-  <version>1.0-SNAPSHOT</version> <!-- UPDATE THIS -->
+  <version>3.3.1</version> <!-- UPDATE THIS -->
 </dependency>
 ```
 Check out [sonatype repository](https://oss.sonatype.org/index.html#nexus-search;quick~billy) for latest snapshots and releases.
